@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Someone Has Something Special to Tell You...</title>
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/countdown.css" />
+</head>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<audio id="bg-music" loop preload="none">
+  <source src="assets/music/birthday-song.mp3" type="audio/mpeg" />
+</audio>
+
+<a href="index.html" class="back-link">← Back</a>
+<button class="music-toggle"><span class="bar"><span></span><span></span><span></span></span></button>
+
+<main class="page countdown-page">
+  <div class="content-layer">
+
+    <p class="eyebrow">Just A Moment</p>
+    <h1 class="countdown-heading">
+      <span class="gradient-text">Someone Has Something</span>
+      <br />
+      Special to Tell You<span class="dots">...</span>
+    </h1>
+
+    <!-- Animated countdown numbers -->
+    <div class="countdown-wrap glass-card">
+      <div class="countdown-number" id="countdown-display">3</div>
+      <p class="countdown-caption" id="countdown-caption">Get ready...</p>
+    </div>
+
+    <button id="continue-btn" class="btn-premium continue-btn" style="display:none;">
+      <span>Continue</span> <span>→</span>
+    </button>
+
+  </div>
+</main>
+
+<canvas id="confetti-layer"></canvas>
+
+<div class="journey-nav"></div>
+
+<script src="js/particles.js"></script>
+<script src="js/main.js"></script>
+<script>
+  initParticles({ hearts: true, stars: true, balloons: false, density: 0.8 });
+
+  const display = document.getElementById('countdown-display');
+  const caption = document.getElementById('countdown-caption');
+  const continueBtn = document.getElementById('continue-btn');
+  const captions = ['Get ready...', 'Almost there...', 'Here it comes...'];
+  let count = 3;
+
+  function tick() {
+    display.textContent = count;
+    caption.textContent = captions[3 - count] || '';
+    display.classList.remove('pop');
+    void display.offsetWidth; // restart animation
+    display.classList.add('pop');
+
+    if (count > 1) {
+      count -= 1;
+      setTimeout(tick, 1100);
+    } else {
+      setTimeout(showFinalMessage, 1100);
+    }
+  }
+
+  function showFinalMessage() {
+    display.textContent = '🎉';
+    display.classList.add('pop');
+    caption.textContent = 'It\'s time!';
+    confettiBurst({ duration: 2600, count: 150 });
+    continueBtn.style.display = 'inline-flex';
+    continueBtn.classList.add('btn-reveal');
+  }
+
+  setTimeout(tick, 600);
+
+  continueBtn.addEventListener('click', () => goToPage('wish.html'));
+</script>
+</body>
+</html>
